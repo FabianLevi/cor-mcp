@@ -1,0 +1,31 @@
+[project]
+name = "cor-mcp"
+version = "0.1.0"
+description = "MCP server for tracking project times, tasks, and team hours via the COR API. Designed for LLM agents to manage time entries, projects, and resources through the Model Context Protocol."
+requires-python = ">=3.12"
+
+dependencies = [
+    "fastmcp>=2.10.6",
+    "httpx>=0.28.1",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "loguru>=0.7.3",
+    "python-dotenv>=1.0.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.4",
+    "ruff>=0.8.4",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["F", "I", "E", "W"]

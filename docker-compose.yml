@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  cor-mcp:
+    build: .
+    image: cor-mcp:latest
+    container_name: cor-mcp-server
+    environment:
+      - COR_API_KEY=${COR_API_KEY}
+      - COR_CLIENT_SECRET=${COR_CLIENT_SECRET}
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
